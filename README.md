@@ -12,6 +12,15 @@ silently discarded. The transaction neither committed nor threw. The data is sim
 
 This does not reproduce with the **session pooler** (port 5432).
 
+## Narrowing the trigger
+
+The ghost row only appears when the client uses prepared statements — 10/16 runs
+with postgres.js defaults, 0/16 with `prepare: false`, everything else held
+constant. See [`probes/`](probes/) for the scripts and the full numbers, and
+[supabase/supavisor#1051](https://github.com/supabase/supavisor/issues/1051) for
+the discussion.
+
+
 ## Why This Is Critical
 
 Standard defenses against failed writes don't help here:
